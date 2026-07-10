@@ -1,12 +1,19 @@
-import { checkIsSignedIn } from "@/utils/api";
+"use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { useSession } from "next-auth/react";
+import { TailSpin } from "react-loader-spinner";
 import { FaUserAlt, FaSignInAlt } from "react-icons/fa";
+
+import SupportButton from "./SupportButton";
+import SupportChatBox from "../modules/SupportChatBox";
 
 import styles from "./Layout.module.css";
 
-async function Layout({ children }) {
-  const isSignedIn = await checkIsSignedIn();
+function Layout({ children }) {
+  const [showSupport, setShowSupport] = useState(false);
+  const { status } = useSession();
 
   return (
     <>
@@ -15,12 +22,17 @@ async function Layout({ children }) {
           <Link href="/">صفحه اصلی</Link>
           <Link href="/profiles">آگهی ها</Link>
         </div>
-        {!!isSignedIn && (
+        {status === "loading" && (
+          <button disabled>
+            <TailSpin width={20} color="grey" strokeWidth={5} />
+          </button>
+        )}
+        {status === "authenticated" && (
           <Link href="/dashboard">
             <FaUserAlt size="20px" />
           </Link>
         )}
-        {!isSignedIn && (
+        {status === "unauthenticated" && (
           <Link href="/account/sign-in">
             <FaSignInAlt />
             <span>ورود</span>
@@ -51,6 +63,10 @@ async function Layout({ children }) {
           </section>
         </div>
       </footer>
+      <SupportButton handler={setShowSupport} />
+      {showSupport && (
+        <SupportChatBox handler={setShowSupport} status={status} />
+      )}
     </>
   );
 }

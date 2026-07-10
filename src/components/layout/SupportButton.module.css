@@ -1,0 +1,20 @@
+.button {
+  position: fixed;
+  left: 70px;
+  bottom: 70px;
+  cursor: pointer;
+  background-color: var(--color-blue);
+  color: white;
+  font-size: 2rem;
+  padding-top: 11px;
+  text-align: center;
+  border-radius: 50%;
+  height: 55px;
+  width: 55px;
+  transition: all 0.3s;
+  border: none;
+}
+
+.button:hover {
+  transform: translateY(-10px);
+}
