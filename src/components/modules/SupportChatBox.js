@@ -1,12 +1,26 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { MdClose } from "react-icons/md";
-import { FaSignInAlt } from "react-icons/fa";
+
+import SupportChatBoxStart from "./SupportChatBoxStart";
+import SendMessageSupport from "./SendMessageSupport";
+import { getDataFromCookie } from "@/utils/cookie";
 
 import styles from "./SupportChatBox.module.css";
 
 function SupportChatBox({ handler, status }) {
+  const [cookieChatEmail, setCookieChatEmail] = useState(
+    getDataFromCookie("chat-email"),
+  );
+  const [messages, setMessages] = useState([]);
+
+  useEffect(() => {
+    fetch("/api/chat/support")
+      .then((res) => res.json())
+      .then((json) => setMessages(json.data || []));
+  }, [cookieChatEmail]);
+
   return (
     <div className={styles.container}>
       <div className={styles.head}>
@@ -15,24 +29,15 @@ function SupportChatBox({ handler, status }) {
         </button>
         <p>پشتیبانی</p>
       </div>
-      {status === "unauthenticated" && (
-        <div className={styles.notSignedIn}>
-          <h5>ارتباط با ما</h5>
-          <p>برای شروع، ایمیل خود را وارد کنید</p>
-          <div>
-            <input type="text" />
-            <button>شروع</button>
-          </div>
-          <span>یا</span>
-          <div>
-            <p>وارد حساب کاربری خود شوید</p>
-            <Link href="/account/sign-in">
-              <FaSignInAlt />
-              ورود
-            </Link>
-          </div>
-        </div>
-      )}
+      <div className={styles.content}>
+        {status === "unauthenticated" && !cookieChatEmail && (
+          <SupportChatBoxStart cookieChangeStateFn={setCookieChatEmail} />
+        )}
+        {status !== "loading" &&
+          (status === "authenticated" || cookieChatEmail) && (
+            <SendMessageSupport messages={messages} />
+          )}
+      </div>
     </div>
   );
 }

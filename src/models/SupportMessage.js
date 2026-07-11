@@ -1,14 +1,14 @@
 import { model, models, Schema } from "mongoose";
 
 const SupportMessageSchema = new Schema({
-  sender: {
-    type: Schema.Types.ObjectId,
+  user: {
+    type: String,
     required: true,
   },
   supportAgent: {
     type: Schema.Types.ObjectId,
-    required: true,
   },
+  type: {},
   text: {
     type: String,
     required: true,

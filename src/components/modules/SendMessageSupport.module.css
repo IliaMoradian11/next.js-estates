@@ -1,0 +1,38 @@
+.container > div:nth-child(2) {
+  position: absolute;
+  bottom: 30px;
+  left: 25px;
+  width: calc(100% - 50px);
+  display: flex;
+  padding: 5px;
+  border: 2px solid grey;
+  border-radius: 24px;
+  height: 48px;
+}
+
+.container > div:nth-child(2) input {
+  border: none;
+  width: calc(100% - 50px);
+  font-size: 0.9rem;
+}
+
+.container > div:nth-child(2) input:focus {
+  outline: none;
+}
+
+.container > div:nth-child(2) button {
+  background-color: var(--color-blue);
+  color: white;
+  font-size: 1rem;
+  padding: 8px;
+  height: 34px;
+  cursor: pointer;
+  border-radius: 50%;
+  border: none;
+  margin-left: 12px;
+  transition: all 0.3s;
+}
+
+.container > div:nth-child(2) button:disabled {
+  background-color: grey;
+}
